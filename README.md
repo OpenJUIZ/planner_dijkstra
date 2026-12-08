@@ -22,12 +22,12 @@
 
 ## 動かす
 
-juiz 0.8.1 以降と mobile_sim 0.3 系が要ります。
+juiz 0.12.0 以降と mobile_sim 0.3 系が要ります。
 
 ```sh
-pip install juiz-cli==0.8.1
+pip install juiz-cli==0.12.0
 juiz run mobile_sim-0.3.4.juizapp        # 先に mobile_sim を動かしておく(http://localhost:8000/)
-juiz run planner_dijkstra-0.2.6.juizapp  # 別の端末で
+juiz run planner_dijkstra-0.2.7.juizapp  # 別の端末で
 ```
 
 http://localhost:8003/ を開き、「目標を置く」を押してから地図の上でドラッグすると、経路を求めて描きます。
@@ -97,9 +97,9 @@ AMCL の推定姿勢から計画するには、[navigation_manager](https://gith
 根の navigation_hub がトピックを中継し(`amcl_pose` → `nav/amcl_pose`)、planner_dijkstra は `nav/amcl_pose` を受けるように conf を替えて起動されます。
 
 ```sh
-pip install juiz-cli==0.8.1 navigation-manager
+pip install juiz-cli==0.12.0 navigation-manager
 navigation-manager stack mobile_sim-0.3.4.juizapp localization_amcl-0.1.2.juizapp \
-    planner_dijkstra-0.2.6.juizapp planner_dwa-0.1.1.juizapp navigation_hub-0.3.3.juizapp
+    planner_dijkstra-0.2.7.juizapp planner_dwa-0.1.7.juizapp navigation_hub-0.3.8.juizapp
 ```
 
 詳しくは [docs/plan.md](docs/plan.md#わかっている制約)。
